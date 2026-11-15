@@ -40,6 +40,7 @@ renderPage();
 function enableNavigation() {
   // use a querySelector to get the menu buttons
     const menuButton = document.querySelector("#global-nav-toggle");
+    const subMenuButton = document.querySelectorAll(".global-nav__split-button__toggle");
   // when the main menu button is clicked:
     menuButton.addEventListener("click", (ev) => {
     let target = ev.target;
@@ -58,6 +59,17 @@ function enableNavigation() {
         target.setAttribute("aria-expanded", false);
     }      
   });
-}
+    // for each submenu target
+    subMenuButton.forEach((toggle) => {
+        toggle.addEventListener("click", (ev) => {
+            ev.currentTarget
+                .closest("li")
+                .querySelector(".global-nav__submenu")
+                .classList.toggle("show");
+        ev.currentTarget.querySelector(".icon").classList.toggle("rotate");
+        });
+    });
+};
+
 
 enableNavigation();
