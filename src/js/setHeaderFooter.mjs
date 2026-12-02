@@ -1,3 +1,4 @@
+import enableNavigation from "./navigation.mjs";
 function setHeaderInfo(data) {
     const disclaimer = document.querySelector(".disclaimer > a");
     disclaimer.href = data.url;
@@ -20,10 +21,10 @@ function parkInfoTemplate(info) {
 
 function setFooter(data) {
     const footer = document.querySelector("#park-footer");
-    let mailing = getMailingAddress(data.addresses);
-    let voice = getVoicePhone(data.contacts.phoneNumbers);
+    const mailing = getMailingAddress(data.addresses);
+    const voice = getVoicePhone(data.contacts.phoneNumbers);
 
-    let html = `<section class="contact">
+    const html = `<section class="contact">
     <h3>Contact Info</h3>
     <h4>Mailing Address:</h4>
     <div><p>${mailing.line1}<p>
@@ -48,5 +49,6 @@ function getMailingAddress(addresses) {
 export function setHeaderFooter(data) {
     setHeaderInfo(data);
     setFooter(data);
+    enableNavigation();
 };
 
