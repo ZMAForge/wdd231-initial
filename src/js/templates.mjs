@@ -42,7 +42,7 @@ export function visitorCenterTemplate(data)
     const visit = document.createElement("li");
     visit.classList.add("visit-center");
     visit.innerHTML = `
-        <h3>${data.name}</h3>
+        <a href="visitor-center.html?id=${data.id}"><h3>${data.name}</h3></a>
         <p>${data.description}</p>
         <p>${data.directionsInfo}</p>`;
     return visit;
@@ -55,4 +55,47 @@ export function activityTemplate(data)
     visit.innerHTML = `
         <p>${data.name}</p>`;
     return visit;
+}
+
+export function listTemplate(data, contentTemplate) {
+  const html = data.map(contentTemplate);
+  return `<ul>${html.join("")}</ul>`;
+}
+
+export function vcImageTemplate(data) {
+  return `<li><img src="${data.url}" alt="${data.altText}" ></li>`;
+}
+
+export function vcAmenityTemplate(data) {
+  return `<li>${data}</li>`;
+}
+
+export function addressesTemplate(data) 
+{
+    return `<address>
+        ${data.line1}<br />
+        ${data.city}, ${data.stateCode} ${data.postalCode}
+    </address>`;
+}
+export function vcContactsTemplate(data) {
+  return `<section class="vc-contact__email">
+            <h3>Email Address</h3>
+            <a href="email:${data.emailAddresses[0].emailAddress}">Send this visitor center an email</a>
+          </section>
+          <section class="vc-contact__phone">
+            <h3>Phone numbers</h3>
+            <a href="tel:+1${data.phoneNumbers[0].phoneNumber}">${data.phoneNumbers[0].phoneNumber}</a>
+          </section>`;
+}
+
+export function vcInfoTemplate(data)
+{
+    const image = data.images[0];
+    return `<figure>
+                <img src="${image.url}" alt="${image.altText}" />
+                <figcaption>
+                    <span>${image.caption}</span>
+                </figcaption>
+            </figure>
+            <p>${data.description}</p>`;
 }
